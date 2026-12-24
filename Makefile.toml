@@ -1,0 +1,35 @@
+# `cargo make uf2` builds both halves and writes the UF2 images to dist/
+
+[config]
+default_to_workspace = false
+skip_core_tasks = true
+
+[tasks.uf2]
+description = "Build the UF2 images for both halves"
+dependencies = ["uf2-left", "uf2-right"]
+
+[tasks.uf2-left]
+extend = "uf2-image"
+env = { BIN = "lever_flake_left" }
+
+[tasks.uf2-right]
+extend = "uf2-image"
+env = { BIN = "lever_flake_right" }
+
+[tasks.uf2-image]
+private = true
+dependencies = ["cargo-binutils", "cargo-hex-to-uf2"]
+script_runner = "@shell"
+script = '''
+mkdir -p dist
+cargo objcopy --release --locked --bin ${BIN} -- -O ihex dist/${BIN}.hex
+cargo hex-to-uf2 --input-path dist/${BIN}.hex --output-path dist/${BIN}.uf2 --family nrf52840
+'''
+
+[tasks.cargo-binutils]
+private = true
+install_crate = { crate_name = "cargo-binutils", binary = "cargo-objcopy", test_arg = ["--help"] }
+
+[tasks.cargo-hex-to-uf2]
+private = true
+install_crate = { crate_name = "cargo-hex-to-uf2", binary = "cargo-hex-to-uf2", test_arg = ["hex-to-uf2", "--help"] }

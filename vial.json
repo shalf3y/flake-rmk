@@ -1,0 +1,33 @@
+{
+  "name": "Lever Flake",
+  "vendorId": "0x4C4B",
+  "productId": "0x4643",
+  "lighting": "none",
+  "matrix": { "rows": 5, "cols": 12 },
+  "customKeycodes": [
+    { "name": "BT0", "title": "Select Bluetooth profile 0", "shortName": "BT 0" },
+    { "name": "BT1", "title": "Select Bluetooth profile 1", "shortName": "BT 1" },
+    { "name": "BT2", "title": "Select Bluetooth profile 2", "shortName": "BT 2" },
+    { "name": "BT3", "title": "Select Bluetooth profile 3", "shortName": "BT 3" },
+    { "name": "BT4", "title": "Select Bluetooth profile 4", "shortName": "BT 4" },
+    { "name": "BT_NEXT", "title": "Select the next Bluetooth profile", "shortName": "BT\nNext" },
+    { "name": "BT_PREV", "title": "Select the previous Bluetooth profile", "shortName": "BT\nPrev" },
+    { "name": "BT_CLR", "title": "Clear the active Bluetooth profile", "shortName": "BT\nClear" },
+    { "name": "OUT_TOG", "title": "Switch output between USB and Bluetooth", "shortName": "USB/\nBT" },
+    { "name": "PEER_CLR", "title": "Hold for 5 seconds to unpair the two halves", "shortName": "Peer\nClear" }
+  ],
+  "layouts": {
+    "labels": ["Hide number row (M and S)", "Hide outer columns (S)"],
+    "keymap": [
+      [{"y": 0.75}, "0,0\n\n\n0,0", "0,1\n\n\n0,0", {"y": -0.5}, "0,2\n\n\n0,0", {"y": -0.25}, "0,3\n\n\n0,0", {"y": 0.25}, "0,4\n\n\n0,0", "0,5\n\n\n0,0", {"x": 4}, "0,6\n\n\n0,0", "0,7\n\n\n0,0", {"y": -0.25}, "0,8\n\n\n0,0", {"y": 0.25}, "0,9\n\n\n0,0", {"y": 0.5}, "0,10\n\n\n0,0", "0,11\n\n\n0,0"],
+      ["1,0\n\n\n1,0", "1,1", {"y": -0.5}, "1,2", {"y": -0.25}, "1,3", {"y": 0.25}, "1,4", "1,5", {"x": 4}, "1,6", "1,7", {"y": -0.25}, "1,8", {"y": 0.25}, "1,9", {"y": 0.5}, "1,10", "1,11\n\n\n1,0"],
+      ["2,0\n\n\n1,0", "2,1", {"y": -0.5}, "2,2", {"y": -0.25}, "2,3", {"y": 0.25}, "2,4", "2,5", {"x": 4}, "2,6", "2,7", {"y": -0.25}, "2,8", {"y": 0.25}, "2,9", {"y": 0.5}, "2,10", "2,11\n\n\n1,0"],
+      ["3,0\n\n\n1,0", "3,1", {"y": -0.5}, "3,2", {"y": -0.25}, "3,3", {"y": 0.25}, "3,4", "3,5", {"x": 4}, "3,6", "3,7", {"y": -0.25}, "3,8", {"y": 0.25}, "3,9", {"y": 0.5}, "3,10", "3,11\n\n\n1,0"],
+      [{"x": 2, "y": -0.5}, "4,1", {"y": -0.25}, "4,2", {"y": 0.25}, "4,3", {"x": 6}, "4,8", {"y": -0.25}, "4,9", {"y": 0.25}, "4,10"],
+      [{"r": 15, "rx": 5, "ry": 5.25, "y": -1}, "4,4"],
+      [{"r": 30, "rx": 6.3, "ry": 5.6, "y": -0.9, "x": -0.3}, "4,5"],
+      [{"r": -30, "rx": 9.7, "ry": 5.6, "y": -0.9, "x": -0.7}, "4,6"],
+      [{"r": -15, "rx": 11, "ry": 5.25, "y": -1, "x": -1}, "4,7"]
+    ]
+  }
+}

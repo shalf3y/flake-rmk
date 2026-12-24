@@ -1,0 +1,62 @@
+[package]
+name = "flake-rmk"
+version = "0.1.0"
+description = "RMK firmware for the Lever Flake split keyboard"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[[bin]]
+name = "lever_flake_left"
+path = "src/central.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "lever_flake_right"
+path = "src/peripheral.rs"
+test = false
+bench = false
+
+[dependencies]
+rmk = { git = "https://github.com/rmk-rs/rmk.git", tag = "rmk-v0.9.0", features = [
+    "nrf52840_ble",
+    "split",
+    "async_matrix",
+    "adafruit_bl",
+    "subrating",
+] }
+
+# Used by the code that the rmk macros generate. Keep the versions in sync with
+# examples/use_config/nrf52840_ble_split in the rmk repository.
+bt-hci = { version = "0.10", features = ["defmt"] }
+cortex-m = "0.7.7"
+cortex-m-rt = "0.7.5"
+defmt = "1"
+defmt-rtt = "1"
+embassy-executor = { version = "0.10", features = ["defmt", "executor-thread", "platform-cortex-m"] }
+embassy-nrf = { version = "0.11", features = [
+    "defmt",
+    "gpiote",
+    "nfc-pins-as-gpio",
+    "nrf52840",
+    "time",
+    "time-driver-rtc1",
+    "unstable-pac",
+] }
+embassy-time = { version = "0.5", features = ["defmt", "defmt-timestamp-uptime", "tick-hz-32_768"] }
+nrf-mpsl = { version = "0.4.0", features = ["critical-section-impl", "defmt", "nrf52840"] }
+nrf-sdc = { version = "0.4.0", features = ["central", "defmt", "nrf52840", "peripheral"] }
+panic-probe = { version = "1", features = ["print-defmt"] }
+static_cell = "2"
+
+[build-dependencies]
+const-gen = "1.6"
+json = "0.12"
+xz2 = "0.1.7"
+
+[profile.release]
+codegen-units = 1
+debug = true
+lto = "fat"
+opt-level = "z"
