@@ -70,4 +70,4 @@ Big thanks to [axseem](https://github.com/axseem), who created the Flake keyboar
 
 ## License
 
-[GPL-3.0](./LICENSE)
+Same as RMK: [MIT](./LICENSE-MIT) or [Apache 2.0](./LICENSE-APACHE), whichever you prefer.

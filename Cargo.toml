@@ -3,7 +3,7 @@ name = "flake-rmk"
 version = "0.1.0"
 description = "RMK firmware for the Lever Flake split keyboard"
 edition = "2024"
-license = "GPL-3.0-only"
+license = "MIT OR Apache-2.0"
 publish = false
 
 [[bin]]
